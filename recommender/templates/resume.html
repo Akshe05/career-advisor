@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>📄 Resume Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="resume" required>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if skills %}
+        <h3>Skills:</h3>
+<p style="color:#2c5364;"><b>{{ skills }}</b></p>
+    {% endif %}
+
+    {% if role %}
+        <h3>Predicted Role:</h3>
+<p style="color:green;"><b>{{ role }}</b></p>
+    {% endif %}
+
+    {% if gap %}
+        <h3>Missing Skills:</h3>
+        <ul>
+            {% for skill in gap %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if courses %}
+        <h3>Recommended Courses:</h3>
+        <ul>
+            {% for course in courses %}
+                <li>{{ course }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+
+{% endblock %}

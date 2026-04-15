@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>🤖 Career Chatbot</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="message" placeholder="Ask something..." required>
+        <br><br>
+        <button type="submit">Send</button>
+    </form>
+
+    {% if response %}
+        <h3>Response:</h3>
+        <p>{{ response }}</p>
+    {% endif %}
+</div>
+
+{% endblock %}

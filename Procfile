@@ -1,0 +1,1 @@
+web: gunicorn Career_advisor.wsgi
